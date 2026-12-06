@@ -19,53 +19,64 @@ import {
 
 
 
-// INDEX     /campgrounds    GET
-router.get("/", catchAsync(campgroundsIndex));
+router.route("/")
+  .get(catchAsync(campgroundsIndex))
+  .post(  isLoggedIn, validateCampground, catchAsync(campgroundsCreateCampground));
+
 
 // NEW    /campgrounds/new    GET
 router.get("/new", isLoggedIn, catchAsync(campgroundsRenderNewForm));
 
 // CREATE     /campgrounds     POST
-router.post(
-  "/",
-  isLoggedIn,
-  validateCampground,
-  catchAsync(campgroundsCreateCampground)
-);
+// router.post(
+//   "/",
+//   isLoggedIn,
+//   validateCampground,
+//   catchAsync(campgroundsCreateCampground)
+// );
 
 
 // ---------------------- Dynamic Routes ------------------------------------------
 
-// SHOW    /campgrounds/:id     GET
-router.get(
-  "/:id",
-  catchAsync(campgroundsShowACampground)
-);
+router.route("/:id")
+  .get(catchAsync(campgroundsShowACampground))
+  .patch(isLoggedIn, isAuthor, validateCampground, catchAsync(campgroundsSaveUpdate))
+  .delete(isLoggedIn,isAuthor, catchAsync(campgroundsDelete));
 
-// EDIT     /campgrounds/:id/edit     GET     -- get edit.ejs form
-router.get(
-  "/:id/edit",
-  isLoggedIn,
-  isAuthor,
-  catchAsync(campgroundsRenderEditForm),
-);
+
+  // EDIT     /campgrounds/:id/edit     GET     -- get edit.ejs form
+  router.get(
+    "/:id/edit",
+    isLoggedIn,
+    isAuthor,
+    catchAsync(campgroundsRenderEditForm),
+  );
+
+
+  
+
+// SHOW    /campgrounds/:id     GET
+// router.get(
+//   "/:id",
+//   catchAsync(campgroundsShowACampground)
+// );
 
 // UPDATE      /campgrounds/:id       PATCH      -- called from save in edit.ejs form
-router.patch(
-  "/:id",
-  isLoggedIn,
-  isAuthor,
-  validateCampground,
-  catchAsync(campgroundsSaveUpdate)
-);
+// router.patch(
+//   "/:id",
+//   isLoggedIn,
+//   isAuthor,
+//   validateCampground,
+//   catchAsync(campgroundsSaveUpdate)
+// );
 
 // DESTROY       /campgrounds/:id       DELETE                  --  call this from a delete button that uses ?_method=DELETE
-router.delete(
-  "/:id",
-  isLoggedIn,
-  isAuthor,
-  catchAsync(campgroundsDelete)
-);
+// router.delete(
+//   "/:id",
+//   isLoggedIn,
+//   isAuthor,
+//   catchAsync(campgroundsDelete)
+// );
 
 
 
